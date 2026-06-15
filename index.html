@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lagan Gupta · aspiring computer engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0d1117; --bg-subtle: #161b22; --border: #30363d; --border-muted: #21262d;
+      --text: #e6edf3; --text-muted: #8d96a0; --text-faint: #6e7681;
+      --accent: #58a6ff; --accent-bg: #0c2d6b; --green: #3fb950; --green-bg: #0d3123;
+      --orange: #e3b341; --orange-bg: #2d2001; --purple: #bc8cff; --purple-bg: #21103a;
+      --shadow-md: 0 8px 20px rgba(0,0,0,.4); --radius: 10px; --radius-lg: 16px;
+      --font-mono: 'JetBrains Mono', monospace; --font-sans: 'Inter', sans-serif;
+      --nav-height: 56px; --transition: 0.2s ease;
+    }
+    [data-theme="light"] {
+      --bg: #ffffff; --bg-subtle: #f6f8fa; --border: #d0d7de; --border-muted: #e2e8f0;
+      --text: #1f2328; --text-muted: #636c76; --text-faint: #8c959f;
+      --accent: #0969da; --accent-bg: #ddf4ff; --green: #1a7f37; --green-bg: #dafbe1;
+      --orange: #9a6700; --orange-bg: #fff8c5; --purple: #8250df; --purple-bg: #fbefff;
+      --shadow-md: 0 8px 20px rgba(31,35,40,.1);
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-sans); line-height: 1.5; transition: background var(--transition), color var(--transition); }
+    
+    /* Topbar - Responsive */
+    .topbar { position: sticky; top: 0; z-index: 110; height: var(--nav-height); background: var(--bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 8px; }
+    .topbar-left { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .topbar-logo { font-family: var(--font-mono); font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; color: var(--text); text-decoration: none; white-space: nowrap; }
+    .topbar-logo svg { width: 16px; height: 16px; }
+    .topbar-slash { color: var(--text-faint); font-size: 0.8rem; }
+    .status-badge { font-size: 0.6rem; font-family: var(--font-mono); background: var(--green-bg); color: var(--green); padding: 3px 8px; border-radius: 40px; border: 1px solid var(--green); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+    .theme-toggle { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 40px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer; flex-shrink: 0; }
+    
+    /* File Nav - Responsive with scroll */
+    .file-nav { position: sticky; top: var(--nav-height); background: var(--bg-subtle); border-bottom: 1px solid var(--border); display: flex; justify-content: flex-start; align-items: center; gap: 0; z-index: 100; padding: 0 12px; overflow-x: auto; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+    .file-nav::-webkit-scrollbar { display: none; }
+    .nav-tab { padding: 0 14px; height: 44px; font-family: var(--font-mono); font-size: 0.7rem; background: transparent; border: none; border-bottom: 2px solid transparent; color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: 0.15s; white-space: nowrap; font-weight: 500; flex-shrink: 0; }
+    .nav-tab:hover { color: var(--text); background: var(--border-muted); }
+    .nav-tab.active { color: var(--text); border-bottom-color: var(--orange); font-weight: 600; }
+    
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; }
+    .hero-section { min-height: 40vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px 16px 25px; }
+    .greeting { font-size: clamp(1.6rem, 6vw, 2.5rem); font-weight: 700; margin-bottom: 6px; }
+    .hero-sub { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); margin-bottom: 8px; text-align: center; max-width: 95%; line-height: 1.4; }
+    .tagline { font-size: 1rem; color: var(--text-muted); max-width: 500px; }
+    .cursor { display: inline-block; width: 2px; height: 1em; background: var(--text-muted); vertical-align: middle; margin-left: 2px; animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    
+    /* Cards */
+    .file-card { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); margin: 12px 0; overflow: hidden; transition: all 0.25s ease; cursor: pointer; }
+    .file-content { overflow: hidden; transition: max-height 0.4s cubic-bezier(0.33, 1, 0.68, 1), padding 0.3s ease, opacity 0.3s ease; max-height: 2000px; opacity: 1; padding: 14px 16px; }
+    .file-card.collapsed .file-content { max-height: 0; opacity: 0; padding: 0 16px; }
+    .file-card.collapsed { opacity: 0.75; }
+    .file-card.collapsed:hover { opacity: 0.95; border-color: var(--accent); }
+    .file-card.glow { animation: smoothGlow 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1); }
+    @keyframes smoothGlow { 0% { box-shadow: 0 0 0 0 rgba(88,166,255,0); border-color: var(--border); } 25% { box-shadow: 0 0 0 5px rgba(88,166,255,0.4); border-color: var(--accent); } 50% { box-shadow: 0 0 0 3px rgba(88,166,255,0.25); border-color: var(--accent); } 100% { box-shadow: 0 0 0 0 rgba(88,166,255,0); border-color: var(--border); } }
+    [data-theme="light"] .file-card.glow { animation: smoothGlowLight 0.45s cubic-bezier(0.2,0.9,0.4,1.1); }
+    @keyframes smoothGlowLight { 0% { box-shadow: 0 0 0 0 rgba(9,105,218,0); border-color: var(--border); } 25% { box-shadow: 0 0 0 5px rgba(9,105,218,0.35); border-color: var(--accent); } 50% { box-shadow: 0 0 0 3px rgba(9,105,218,0.2); border-color: var(--accent); } 100% { box-shadow: 0 0 0 0 rgba(9,105,218,0); border-color: var(--border); } }
+    
+    .file-header { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); user-select: none; transition: background 0.15s; }
+    .file-header:hover { background: var(--border-muted); }
+    .header-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .header-right { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 0.6rem; color: var(--text-faint); }
+    .collapse-icon { font-size: 0.7rem; transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1); display: inline-block; }
+    .file-card.collapsed .collapse-icon { transform: rotate(-90deg); }
+    
+    .readme-content, .project-card, .achieve-row, .skill-category { font-size: 0.8rem; line-height: 1.5; }
+    .readme-content p { margin-bottom: 8px; }
+    .readme-content h2 { font-size: 0.9rem; margin: 12px 0 6px; font-weight: 600; padding-bottom: 3px; border-bottom: 1px solid var(--border-muted); }
+    .readme-content ul { margin-left: 18px; margin-bottom: 8px; }
+    .readme-content li { margin-bottom: 3px; }
+    hr { border-color: var(--border-muted); margin: 10px 0; }
+    
+    .project-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 4px; }
+    .project-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--bg); }
+    .project-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); }
+    .meta-tag { font-size: 0.55rem; font-family: var(--font-mono); padding: 2px 6px; border-radius: 30px; background: var(--bg-subtle); border: 1px solid var(--border-muted); }
+    .project-stats { font-size: 0.6rem; color: var(--text-muted); margin-top: 6px; padding-top: 4px; border-top: 1px solid var(--border-muted); }
+    
+    .achievement-list { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .achieve-row { display: flex; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border-muted); align-items: center; }
+    .achieve-row:last-child { border-bottom: none; }
+    .achieve-content { flex: 1; min-width: 0; }
+    .achieve-badge { flex-shrink: 0; margin-left: auto; }
+    
+    .skills-wrapper { display: flex; flex-direction: column; gap: 10px; }
+    .skill-category { border: 1px solid var(--border-muted); border-radius: var(--radius); overflow: hidden; }
+    .skill-cat-header { background: var(--bg-subtle); padding: 5px 10px; font-weight: 600; font-family: var(--font-mono); font-size: 0.65rem; border-bottom: 1px solid var(--border-muted); }
+    .skill-items { padding: 6px 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-badge { background: var(--bg-subtle); border: 1px solid var(--border); padding: 2px 8px; border-radius: 20px; font-size: 0.6rem; font-family: var(--font-mono); color: var(--text-muted); transition: all 0.15s; }
+    .skill-badge:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-bg); }
+    .learning-row { background: var(--orange-bg); border: 1px solid var(--orange); border-radius: var(--radius); padding: 6px 10px; margin-top: 5px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .learning-label { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 600; color: var(--orange); }
+    .learning-items { display: flex; flex-wrap: wrap; gap: 5px; }
+    
+    .contact-simple { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .contact-link { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 60px; text-decoration: none; color: var(--text); transition: all 0.2s; background: var(--bg); font-size: 0.7rem; }
+    .contact-link:hover { border-color: var(--accent); background: var(--accent-bg); transform: translateY(-2px); }
+    .btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 40px; font-weight: 600; font-size: 0.7rem; text-decoration: none; transition: all 0.2s; }
+    .btn-primary { background: var(--accent); color: white; border: none; }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+    
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 20px 16px; font-size: 0.6rem; font-family: var(--font-mono); color: var(--text-faint); margin-top: 16px; }
+    .footer-line1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .footer-line2 { display: flex; justify-content: center; align-items: center; }
+    .footer-line1 a { color: var(--text-faint); text-decoration: none; transition: color 0.2s; }
+    .footer-line1 a:hover { color: var(--accent); text-decoration: underline; }
+    .footer-dot-sep { color: var(--border); font-size: 0.4rem; margin: 0 2px; }
+    
+    .back-to-top { display: inline-flex; align-items: center; gap: 5px; background: var(--purple-bg); color: var(--purple); padding: 3px 10px; border-radius: 40px; border: 1px solid var(--purple); transition: all 0.2s; text-decoration: none; font-weight: 600; font-size: 0.6rem; }
+    .back-to-top:hover { background: var(--purple); color: var(--bg); transform: translateY(-2px); text-decoration: none; }
+    
+    .anchor { scroll-margin-top: 110px; }
+    .pill { padding: 2px 6px; border-radius: 40px; font-size: 0.55rem; font-family: var(--font-mono); font-weight: 500; border: 1px solid transparent; white-space: nowrap; }
+    .pill-green { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .pill-blue { background: var(--accent-bg); color: var(--accent); border-color: var(--accent); }
+    .pill-purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple); }
+    .pill-orange { background: var(--orange-bg); color: var(--orange); border-color: var(--orange); }
+    
+    @media (min-width: 720px) {
+      .project-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+      .topbar { padding: 0 24px; }
+      .topbar-logo { font-size: 0.9rem; }
+      .nav-tab { padding: 0 20px; font-size: 0.8rem; }
+      .file-nav { justify-content: center; padding: 0 20px; }
+      .hero-sub { font-size: 0.9rem; }
+      .greeting { font-size: clamp(2rem, 6vw, 2.8rem); }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a href="#" class="topbar-logo" id="logoHome"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>lagan-gupta</a>
+    <span class="topbar-slash">/</span>
+    <span style="font-family:var(--font-mono); font-weight:500; font-size:0.8rem;">portfolio</span>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <div class="status-badge">🟢 open to work</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="theme">☀️</button>
+  </div>
+</header>
+
+<div class="file-nav" id="fileNav">
+  <button class="nav-tab active" data-section="readme">📄 README.md</button>
+  <button class="nav-tab" data-section="projects">📁 Projects</button>
+  <button class="nav-tab" data-section="achievements">🏆 Achievements</button>
+  <button class="nav-tab" data-section="skills">⚙️ Skills</button>
+  <button class="nav-tab" data-section="contact">💬 Contact</button>
+</div>
+
+<main class="container">
+  <div class="hero-section" id="heroSection">
+    <div class="greeting">👋 Hi, I'm Lagan Gupta</div>
+    <div class="hero-sub">// An aspiring 2nd year Computer Engineering Student @Amity University</div>
+    <div class="tagline">Too curious to stay still.<span class="cursor"></span></div>
+  </div>
+
+  <!-- README SECTION -->
+  <section id="readme" class="anchor">
+    <div class="file-card collapsed" data-card="readme">
+      <div class="file-header"><div class="header-left"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0113.25 16h-9.5A1.75 1.75 0 012 14.25V1.75z"/></svg>lagan-gupta / README.md</div><div class="header-right"><span>click to expand</span><span class="collapse-icon">▼</span></div></div>
+      <div class="file-content">
+        <div class="readme-content">
+          <p>I'm a 2nd year Computer Engineering student at Amity University Punjab passionate about building things that matter — from clean backend systems to tools that make life easier. I believe the best way to learn is to build, break, and rebuild.</p>
+          <h2>📍 Currently</h2>
+          <ul><li>Pursuing B.Tech in Computer Engineering</li><li>Deepening my knowledge in Data Structures & Algorithms</li><li>Learning React and full-stack development</li><li>Looking for internships where I can grow and contribute</li></ul>
+          <hr />
+          <h2>🎯 Beyond Code</h2>
+          <ul><li>Reading manga and getting lost in stories 📚</li><li>Playing basketball 🏀</li><li>Exploring new places and small adventures 🌿</li><li>Thinking about ideas, systems, and how things work behind the scenes</li></ul>
+          <hr />
+          <h2>📫 Let's connect</h2>
+          <p>Reach out via the <a href="#contact" data-nav="contact" style="color: var(--accent);">Contact section</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION -->
+  <section id="projects" class="anchor">
+    <div class="file-card collapsed" data-card="projects">
+      <div class="file-header"><div class="header-left"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M1.75 1A1.75 1.75 0 000 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0016 13.25v-8.5A1.75 1.75 0 0014.25 3H7.5a.25.25 0 01-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75z"/></svg>lagan-gupta / Projects</div><div class="header-right"><span>click to expand</span><span class="collapse-icon">▼</span></div></div>
+      <div class="file-content"><div class="project-grid">
+        <div class="project-card"><div style="display: flex; justify-content: space-between;"><span style="font-weight:600;">📚 @Bookblaze.in</span><span class="meta-tag" style="background:var(--green-bg);">active</span></div><div style="font-size:0.75rem; margin: 4px 0;">Manga, novel & bookstore delivering books pan-India</div><div style="font-size:0.65rem; color:var(--text-muted);">Started 2024 | Revenue: ₹16L+ | 1000+ customers | 7000+ books</div><div class="project-stats"><span class="lang-dot" style="background:#e34c26;"></span> Instagram Business</div></div>
+        <div class="project-card"><div style="display: flex; justify-content: space-between;"><span style="font-weight:600;">🖥️ Portfolio Website</span><span class="meta-tag" style="background:var(--accent-bg);">in progress</span></div><div style="font-size:0.75rem; margin: 4px 0;">Personal developer portfolio — the site you're viewing</div><div style="font-size:0.65rem; color:var(--text-muted);">HTML/CSS/JS · GitHub aesthetic · Collapsible cards</div><div class="project-stats"><span class="lang-dot" style="background:#e34c26;"></span> HTML/CSS/JS</div></div>
+        <div class="project-card"><div style="display: flex; justify-content: space-between;"><span style="font-weight:600;">🧠 NanhiSoch</span><span class="meta-tag" style="background:var(--orange-bg);">ideation</span></div><div style="font-size:0.75rem; margin: 4px 0;">ADHD & Autism early detection tool for children using AI/ML</div><div style="font-size:0.65rem; color:var(--text-muted);">Making neurodevelopmental screening accessible</div><div class="project-stats"><span class="lang-dot" style="background:#3572A5;"></span> Machine Learning · Python</div></div>
+        <div class="project-card"><div style="display: flex; justify-content: space-between;"><span style="font-weight:600;">🎤 Battle of Wits · SPOC</span><span class="meta-tag" style="background:var(--purple-bg);">completed</span></div><div style="font-size:0.75rem; margin: 4px 0;">Single Point of Contact for debate comp at Amiphoria 2026</div><div style="font-size:0.65rem; color:var(--text-muted);">Coordinated 110+ delegates · Event management</div><div class="project-stats"><span class="lang-dot" style="background:#f1e05a;"></span> Leadership</div></div>
+        <div class="project-card"><div style="display: flex; justify-content: space-between;"><span style="font-weight:600;">🌐 Web Experiments</span><span class="meta-tag" style="background:var(--orange-bg);">learning</span></div><div style="font-size:0.75rem; margin: 4px 0;">Playground for frontend technologies and UI patterns</div><div style="font-size:0.65rem; color:var(--text-muted);">CSS animations · Interactive components</div><div class="project-stats"><span class="lang-dot" style="background:#e34c26;"></span> HTML/CSS/JS</div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS SECTION -->
+  <section id="achievements" class="anchor">
+    <div class="file-card collapsed" data-card="achievements">
+      <div class="file-header"><div class="header-left"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0113.25 16h-9.5A1.75 1.75 0 012 14.25V1.75z"/></svg>lagan-gupta / Achievements</div><div class="header-right"><span>click to expand</span><span class="collapse-icon">▼</span></div></div>
+      <div class="file-content"><div class="achievement-list">
+        <div class="achieve-row"><div style="font-size:1rem;">📚</div><div class="achieve-content"><div style="font-weight:500;">Academic Performance</div><div style="font-size:0.65rem; color:var(--text-muted);">B.Tech CGPA: 8.42 | Class 12: 82.4% | Class 10: 96.4%</div></div><div class="achieve-badge"><span class="pill pill-green">scholar</span></div></div>
+        <div class="achieve-row"><div style="font-size:1rem;">💡</div><div class="achieve-content"><div style="font-weight:500;">Participant · ReIgnite 2.0 Ideathon 2K26</div><div style="font-size:0.65rem; color:var(--text-muted);">Inter-collegiate ideation & innovation challenge</div></div><div class="achieve-badge"><span class="pill pill-blue">participant</span></div></div>
+        <div class="achieve-row"><div style="font-size:1rem;">🔬</div><div class="achieve-content"><div style="font-weight:500;">DST INSPIRE Internship Camp 2024</div><div style="font-size:0.65rem; color:var(--text-muted);">5-day govt-funded internship by Dept. of Science & Technology</div></div><div class="achieve-badge"><span class="pill pill-purple">selectee</span></div></div>
+        <div class="achieve-row"><div style="font-size:1rem;">🥈</div><div class="achieve-content"><div style="font-weight:500;">Silver Medalist · Sangathan 2025</div><div style="font-size:0.65rem; color:var(--text-muted);">Annual Inter Amity Sports Fest · Basketball</div></div><div class="achieve-badge"><span class="pill pill-orange">silver</span></div></div>
+        <div class="achieve-row"><div style="font-size:1rem;">🌊</div><div class="achieve-content"><div style="font-weight:500;">First 100 · Namami Gange Initiative</div><div style="font-size:0.65rem; color:var(--text-muted);">Top 100 volunteers for national river conservation</div></div><div class="achieve-badge"><span class="pill pill-green">honoree</span></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="anchor">
+    <div class="file-card collapsed" data-card="skills">
+      <div class="file-header"><div class="header-left"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M8.878.392a1.75 1.75 0 00-1.756 0l-5.25 3.045A1.75 1.75 0 001 5.049v5.91c0 .628.332 1.21.872 1.524l5.25 3.044a1.75 1.75 0 001.756 0l5.25-3.044c.54-.313.872-.896.872-1.524v-5.91c0-.628-.332-1.21-.872-1.524L8.878.392z"/></svg>lagan-gupta / Skills</div><div class="header-right"><span>click to expand</span><span class="collapse-icon">▼</span></div></div>
+      <div class="file-content">
+        <div class="skills-wrapper">
+          <div class="skill-category"><div class="skill-cat-header">💻 Programming Languages</div><div class="skill-items"><span class="skill-badge">C</span><span class="skill-badge">C++</span><span class="skill-badge">Python (Basics)</span><span class="skill-badge">Java (Basics)</span></div></div>
+          <div class="skill-category"><div class="skill-cat-header">🌐 Web & Tools</div><div class="skill-items"><span class="skill-badge">HTML & CSS</span><span class="skill-badge">React (Learning)</span><span class="skill-badge">VS Code</span><span class="skill-badge">Git & GitHub</span></div></div>
+          <div class="skill-category"><div class="skill-cat-header">🧠 CS Fundamentals</div><div class="skill-items"><span class="skill-badge">OOP</span><span class="skill-badge">Procedural Programming</span><span class="skill-badge">Basic Problem Solving</span></div></div>
+          <div class="skill-category"><div class="skill-cat-header">🤝 Soft Skills</div><div class="skill-items"><span class="skill-badge">Communication & Public Speaking</span><span class="skill-badge">Sales & Persuasion</span><span class="skill-badge">Anchoring & Debating</span><span class="skill-badge">Team Coordination</span><span class="skill-badge">Adaptable Under Pressure</span></div></div>
+          <div class="learning-row"><span class="learning-label">🚀 Currently Leveling Up</span><div class="learning-items"><span class="skill-badge">Full-stack Development</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="anchor">
+    <div class="file-card collapsed" data-card="contact">
+      <div class="file-header"><div class="header-left"><svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M1.75 2A1.75 1.75 0 000 3.75v.736a.75.75 0 000 .027V12.25c0 .966.784 1.75 1.75 1.75h12.5A1.75 1.75 0 0016 12.25V3.75A1.75 1.75 0 0014.25 2H1.75z"/></svg>lagan-gupta / Contact</div><div class="header-right"><span>click to expand</span><span class="collapse-icon">▼</span></div></div>
+      <div class="file-content">
+        <div class="contact-simple">
+          <a href="mailto:lagangupta1112@gmail.com" class="contact-link"><span>📧</span> Email</a>
+          <a href="https://github.com/Lagan-Gupta" target="_blank" rel="noopener" class="contact-link"><span>🐙</span> GitHub</a>
+          <a href="https://www.linkedin.com/in/lagan-gupta-377085321" target="_blank" rel="noopener" class="contact-link"><span>💼</span> LinkedIn</a>
+          <a href="tel:+919646010651" class="contact-link"><span>📞</span> +91 96460 10651</a>
+        </div>
+        <div style="margin-top: 16px; background: var(--bg-subtle); border-radius: 20px; padding: 12px; text-align: center; border: 1px solid var(--border);">
+          <p style="margin-bottom: 6px; font-size:0.7rem;">🌟 Open for internships, collaborations, and tech conversations.<br>Let's build something meaningful.</p>
+          <a href="mailto:lagangupta1112@gmail.com" class="btn btn-primary">📨 Send an email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-line1">
+    <span>Lagan Gupta</span>
+    <span class="footer-dot-sep">•</span>
+    <a href="mailto:lagangupta1112@gmail.com">lagangupta1112@gmail.com</a>
+    <span class="footer-dot-sep">•</span>
+    <a href="https://wa.me/919646010651" target="_blank" rel="noopener">+91 96460 10651</a>
+    <span class="footer-dot-sep">•</span>
+    <span>thank you for being here</span>
+  </div>
+  <div class="footer-line2">
+    <a href="#" id="backToTopBtn" class="back-to-top">↑ back to top</a>
+  </div>
+</footer>
+
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  function setTheme(theme) { root.setAttribute('data-theme', theme); themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙'; localStorage.setItem('portfolio-theme', theme); }
+  const savedTheme = localStorage.getItem('portfolio-theme');
+  if (savedTheme) setTheme(savedTheme); else setTheme('dark');
+  themeToggle.addEventListener('click', () => { const current = root.getAttribute('data-theme'); setTheme(current === 'dark' ? 'light' : 'dark'); });
+
+  const allCards = document.querySelectorAll('.file-card');
+  function collapseAllCards() { allCards.forEach(card => card.classList.add('collapsed')); }
+  function collapseAllCardsExcept(exceptCard) { allCards.forEach(card => { if (card !== exceptCard) card.classList.add('collapsed'); else card.classList.remove('collapsed'); }); }
+  collapseAllCards();
+  allCards.forEach(card => { const header = card.querySelector('.file-header'); header.addEventListener('click', (e) => { e.stopPropagation(); if (!card.classList.contains('collapsed')) card.classList.add('collapsed'); else collapseAllCardsExcept(card); }); });
+
+  function glowCard(card) { if (!card) return; card.classList.remove('glow'); void card.offsetHeight; card.classList.add('glow'); setTimeout(() => { card.classList.remove('glow'); }, 450); }
+
+  const navButtons = document.querySelectorAll('.nav-tab');
+  const sectionsMap = ['readme', 'projects', 'achievements', 'skills', 'contact'];
+  function scrollToSection(sectionId) { const el = document.getElementById(sectionId); if (el) { const offset = 100; const topPos = el.getBoundingClientRect().top + window.scrollY - offset; window.scrollTo({ top: topPos, behavior: 'smooth' }); const targetCard = el.querySelector('.file-card'); if (targetCard) setTimeout(() => glowCard(targetCard), 300); } }
+  navButtons.forEach(btn => { btn.addEventListener('click', (e) => { const target = btn.getAttribute('data-section'); if (target && sectionsMap.includes(target)) { e.preventDefault(); scrollToSection(target); navButtons.forEach(t => t.classList.remove('active')); btn.classList.add('active'); } }); });
+  function updateActiveNav() { let activeIdx = 0; const scrollOffset = 130; for (let i = 0; i < sectionsMap.length; i++) { const sec = document.getElementById(sectionsMap[i]); if (sec && sec.getBoundingClientRect().top <= scrollOffset) activeIdx = i; } navButtons.forEach((btn, idx) => { if (idx === activeIdx) btn.classList.add('active'); else btn.classList.remove('active'); }); }
+  window.addEventListener('scroll', updateActiveNav); updateActiveNav();
+  
+  function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); navButtons.forEach(t => t.classList.remove('active')); document.querySelector('.nav-tab[data-section="readme"]')?.classList.add('active'); }
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  if (backToTopBtn) backToTopBtn.addEventListener('click', (e) => { e.preventDefault(); scrollToTop(); });
+  document.getElementById('logoHome')?.addEventListener('click', (e) => { e.preventDefault(); scrollToTop(); });
+  
+  document.querySelectorAll('[data-nav]').forEach(link => { link.addEventListener('click', (e) => { const target = link.getAttribute('data-nav'); if (target && sectionsMap.includes(target)) { e.preventDefault(); scrollToSection(target); navButtons.forEach(t => t.classList.remove('active')); const activeTab = document.querySelector(`.nav-tab[data-section="${target}"]`); if (activeTab) activeTab.classList.add('active'); } }); });
+</script>
+</body>
+</html>
